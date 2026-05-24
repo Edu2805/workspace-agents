@@ -289,4 +289,4 @@ Este projeto é open-source e disponível para fins educacionais e profissionais
 
 **Criado**: 24/05/2026  
 **Stack**: Spring Boot 3.x + Angular 17+ + Docker + Cloud  
-**Objetivo**: Aprendizado, Portfolio, Comunidade
+**Objetivo**: Portfolio, Comunidade
