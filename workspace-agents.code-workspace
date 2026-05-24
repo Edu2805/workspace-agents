@@ -1,0 +1,62 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "🏢 Workspace Principal"
+    },
+    {
+      "path": "projects/backend-api",
+      "name": "🔧 Backend API (Spring Boot)"
+    },
+    {
+      "path": "projects/frontend-app",
+      "name": "🎨 Frontend App (Angular)"
+    },
+    {
+      "path": "projects/docker-compose",
+      "name": "🐳 Docker Compose (Local)"
+    }
+  ],
+  "settings": {
+    "extensions.ignoreRecommendations": false,
+    "[java]": {
+      "editor.defaultFormatter": "redhat.java",
+      "editor.formatOnSave": true,
+      "editor.tabSize": 4
+    },
+    "[typescript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true,
+      "editor.tabSize": 2
+    },
+    "[markdown]": {
+      "editor.formatOnSave": false,
+      "editor.wordWrap": "on"
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/target": true,
+      "**/.angular": true,
+      "**/dist": true
+    },
+    "files.exclude": {
+      "**/.git": true,
+      "**/__pycache__": true
+    },
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode.extension-pack-for-java",
+      "Angular.ng-template",
+      "esbenp.prettier-vscode",
+      "ms-azuretools.vscode-docker",
+      "eamodio.gitlens",
+      "github.copilot",
+      "github.copilot-chat"
+    ]
+  }
+}
