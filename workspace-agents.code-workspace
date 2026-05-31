@@ -4,18 +4,22 @@
       "path": ".",
       "name": "🏢 Workspace Principal"
     },
-    {
-      "path": "projects/backend-api",
-      "name": "🔧 Backend API (Spring Boot)"
-    },
-    {
-      "path": "projects/frontend-app",
-      "name": "🎨 Frontend App (Angular)"
-    },
-    {
-      "path": "projects/docker-compose",
-      "name": "🐳 Docker Compose (Local)"
-    }
+    // {
+    //   "path": "../../../gitlab/product-ordering-API",
+    //   "name": "product-ordering-API-backend"
+    // },
+    //     {
+    //   "path": "../../../gitlab/e-comerce",
+    //   "name": "e-comerce"
+    // },
+    // {
+    //   "path": "projects/frontend-app",
+    //   "name": "🎨 Frontend App (Angular)"
+    // },
+    // {
+    //   "path": "projects/docker-compose",
+    //   "name": "🐳 Docker Compose (Local)"
+    // }
   ],
   "settings": {
     "extensions.ignoreRecommendations": false,

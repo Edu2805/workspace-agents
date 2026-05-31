@@ -1,0 +1,10 @@
+{
+  "template-example": {
+    "assumptions": [
+      "Sistema será monolítico inicialmente",
+      "Usuários devem ser autenticados",
+      "API respeitará REST principles"
+    ],
+    "lastUpdated": "2026-05-31"
+  }
+}

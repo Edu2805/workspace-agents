@@ -1,0 +1,26 @@
+{
+  "template-example": {
+    "questions": [
+      {
+        "id": 1,
+        "question": "Qual é o escopo inicial do projeto?",
+        "askedBy": "discovery-agent",
+        "status": "pending",
+        "priority": "critical",
+        "dateAsked": "2026-05-31",
+        "answer": null
+      },
+      {
+        "id": 2,
+        "question": "Quem são os usuários primários?",
+        "askedBy": "discovery-agent",
+        "status": "pending",
+        "priority": "critical",
+        "dateAsked": "2026-05-31",
+        "answer": null
+      }
+    ],
+    "openCount": 2,
+    "blocksImplementation": true
+  }
+}

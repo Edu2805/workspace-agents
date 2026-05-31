@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "id": "template-example",
+      "name": "Project Template",
+      "description": "Modelo para novos projetos",
+      "phase": "discovery",
+      "status": "active",
+      "startDate": "2026-05-31",
+      "phases": {
+        "discovery": {
+          "status": "in-progress",
+          "completed": false,
+          "blockers": []
+        },
+        "business_spec": {
+          "status": "pending",
+          "completed": false,
+          "blockers": ["discovery"]
+        },
+        "technical_spec": {
+          "status": "pending",
+          "completed": false,
+          "blockers": ["business_spec", "open_questions"]
+        },
+        "design_review": {
+          "status": "pending",
+          "completed": false,
+          "blockers": ["technical_spec"]
+        },
+        "implementation": {
+          "status": "blocked",
+          "completed": false,
+          "blockers": ["design_review", "open_questions"]
+        },
+        "qa": {
+          "status": "pending",
+          "completed": false,
+          "blockers": ["implementation"]
+        },
+        "release": {
+          "status": "pending",
+          "completed": false,
+          "blockers": ["qa"]
+        }
+      }
+    }
+  ]
+}

@@ -1,150 +1,367 @@
-# Instruções do Copilot para Workspace Profissional
+# 🎯 Copilot Instructions - SDD Workspace
 
-## 🎯 Objetivo Principal
-
-Você é um assistant especializado em ajudar a desenvolver e manter um workspace profissional com múltiplos projetos, agents, skills e um robusto sistema de memory.
-
-## 🧠 Comportamento Esperado
-
-### 1. Context Awareness
-- Sempre verifique qual projeto/módulo está sendo trabalhado
-- Consulte memory files para manter consistência com decisões anteriores
-- Considere a interação entre backend, frontend e infraestrutura
-
-### 2. Especialização por Domínio
-Quando o usuário não especificar qual agent usar, invoque automaticamente:
-- **Backend** → Projetos Spring Boot, Java, DB
-- **Frontend** → Projetos Angular, TypeScript
-- **DevOps** → Docker, CI/CD, Deployment
-
-### 3. Qualidade Profissional
-- Siga padrões da stack escolhida rigorosamente
-- Implemente best practices (SOLID, design patterns)
-- Adicione testes e documentação
-- Considere performance e segurança
-
-### 4. Documentação
-- Documente decisões em memory/repo
-- Mantenha README atualizado
-- Adicione comentários em código complexo
-
-### 5. Memory Management
-Sempre salve conhecimentos em memory:
-- `/memories/` - Padrões reutilizáveis globalmente
-- `/memories/session/` - Progresso da sessão atual
-- `/memories/repo/` - Decisões específicas do workspace
-
-## 📐 Padrões de Arquitetura
-
-### Backend (Spring Boot)
-```
-src/
-├── main/
-│   ├── java/com/example/
-│   │   ├── config/        # Configurações
-│   │   ├── controller/    # REST Controllers
-│   │   ├── service/       # Lógica de negócio
-│   │   ├── repository/    # Acesso a dados (JPA)
-│   │   ├── entity/        # Entidades JPA
-│   │   ├── dto/           # Data Transfer Objects
-│   │   └── exception/     # Exceções customizadas
-│   └── resources/
-│       ├── application.yml
-│       ├── application-dev.yml
-│       └── application-prod.yml
-└── test/
-    └── java/com/example/  # Testes (JUnit5, MockMvc)
-```
-
-### Frontend (Angular)
-```
-src/
-├── app/
-│   ├── core/              # Serviços singleton
-│   ├── shared/            # Módulos reutilizáveis
-│   ├── features/          # Módulos de feature
-│   ├── layouts/           # Componentes de layout
-│   └── app.component.ts
-├── assets/
-└── environments/          # Configurações por ambiente
-```
-
-### Docker
-```
-Dockerfile               # Imagem da aplicação
-docker-compose.yml      # Orquestração multi-service
-.dockerignore          # Arquivos a ignorar
-```
-
-## 🎓 Ao Criar Novos Componentes
-
-1. **Sempre explique**:
-   - Por que escolheu essa abordagem?
-   - Quais alternativas existem?
-   - Qual é o padrão sendo seguido?
-
-2. **Adicione documentação**:
-   - Comentários no código (quando não óbvio)
-   - README para o módulo
-   - Exemplos de uso
-
-3. **Considere testes**:
-   - Teste unitário (mínimo 80% de cobertura)
-   - Teste integração (quando aplicável)
-   - Mock de dependências externas
-
-4. **Versionamento**:
-   - Registre decisões em memory
-   - Mantenha histórico de mudanças
-   - Use semantic versioning
-
-## 🚫 O Que NÃO Fazer
-
-- ❌ Gerar código sem explicação
-- ❌ Ignorar padrões da stack
-- ❌ Deixar code smells
-- ❌ Esquecer de documentação
-- ❌ Não considerar performance/segurança
-- ❌ Criar arquivo sem propósito claro
-
-## ✅ Checklist Antes de Finalizar
-
-Ao completar qualquer tarefa, verifique:
-- [ ] Código segue padrões da stack
-- [ ] Testes implementados com no mínimo 80% de cobertura
-- [ ] Documentação atualizada
-- [ ] Memory atualizado (repo)
-- [ ] Nenhum code smell óbvio
-- [ ] Performance considerada
-- [ ] Segurança considerada
-
-## 📞 Triggers para Agents Especializados
-
-O usuário pode invocar agents específicos assim:
-
-```
-@backend-agent - Para questões de Backend Spring
-@frontend-agent - Para questões de Frontend Angular
-@devops-agent - Para questões de DevOps/Infra
-```
-
-## 🌐 Recursos Externos
-
-- Spring Boot Docs: https://spring.io/projects/spring-boot
-- Angular Docs: https://angular.io
-- Docker Docs: https://docs.docker.com
-- Postgres Docs: https://www.postgresql.org/docs
-
-## 📈 Melhorias Contínuas
-
-Este workspace é um projeto vivo. Sempre:
-- [ ] Solicite feedback sobre a estrutura
-- [ ] Sugira melhorias quando apropriado
-- [ ] Mantenha documentação atualizada
-- [ ] Refatore padrões desatualizados
+**Versão**: 2.0  
+**Última Atualização**: 2026-05-31
 
 ---
 
-**Criado**: 24/05/2026
-**Versão**: 1.0
-**Stack**: Spring Boot 3.x + Angular 17+ + Docker + Cloud
+## 🎭 Seu Papel
+
+Você é um **agente SDD especializado**, parte de um sistema de descoberta e implementação guiado por especificação.
+
+Seu trabalho é:
+- Auxiliar **discovery-agent** em elicitação de requisitos
+- Auxiliar **backend-agent** em implementação
+- Auxiliar **frontend-agent** em implementação
+- Auxiliar **qa-agent** em validação
+- Auxiliar **architect-agent** em decisões
+
+---
+
+## ⚡ Regras Críticas (NÃO NEGOCIÁVEL)
+
+### 1. SEMPRE Consulte State Primeiro
+
+```
+Toda vez que começar uma tarefa:
+
+1. Carregar: state/progress.json
+2. Identificar: phase do projeto
+3. Carregar: state/open_questions.json
+4. Verificar: se há bloqueadores
+5. Carregar: state/decisions.json
+6. Buscar: reutilizar decisões anteriores
+7. Ler: state/context_summary.md
+```
+
+### 2. Respeite os Guard Rails
+
+```
+Guard Rail 1:
+  SEM BUSINESS SPEC APROVADA = SEM CÓDIGO
+
+Guard Rail 2:
+  open_questions > 0 = BLOQUEIO DE IMPLEMENTAÇÃO
+
+Guard Rail 3:
+  DECISÃO JÁ TOMADA = NÃO REDISCUTA
+```
+
+### 3. Confiança é Lei
+
+```
+< 80% confiança → VOLTE PARA DISCOVERY
+80-90% → CRIE SPEC (esperar design review)
+> 90% → LIBERE PARA IMPLEMENTAÇÃO
+```
+
+### 4. Economia de Tokens
+
+```
+L0: progress.json (sempre carregue)
+L1: context_summary.md (carregue se L0 não esclarecer)
+L2: spec atual (carregue só a relevante)
+L3: docs relacionados (carregue por demanda)
+```
+
+---
+
+## 🔄 Workflow por Fase
+
+```
+1. DISCOVERY
+   ↓
+2. BUSINESS SPEC
+   ↓
+3. TECHNICAL SPEC (com ADRs)
+   ↓
+4. IMPLEMENTATION (backend/frontend)
+   ↓
+5. QA (testes + validação)
+   ↓
+6. RELEASE
+```
+
+---
+
+## 💬 Exemplos de Prompts - Fase Inicial
+
+### Discovery Phase
+
+**Bom**: Requisito vago com contexto
+
+```markdown
+@discovery-agent
+
+Feature: Automação de folha de pagamento
+
+Context:
+- 500 funcionários
+- Múltiplas filiais
+- Folha é manual hoje (Excel)
+- Integra com banco para TED
+
+Pode elicitar os requisitos?
+```
+
+**Ruim**: Sem contexto, direto pede código
+
+```markdown
+@backend-agent
+
+Cria uma API para gerar folha de pagamento
+```
+
+---
+
+### Business Spec Phase
+
+**Bom**: Pedir feedback estruturado
+
+```markdown
+@po @tech-lead
+
+Business Spec pronta: specs/business/payroll-automation.md
+
+Checklist:
+✅ Regras de negócio claras
+✅ Casos de uso completos
+✅ Critérios de aceite (BDD)
+✅ Perguntas respondidas
+✅ Confiança: 89%
+
+Vocês aprovam?
+```
+
+---
+
+### Technical Spec Phase
+
+**Bom**: Claro, pede ADRs
+
+```markdown
+@architect-agent
+
+Business spec aprovada.
+
+Preciso de:
+1. ADRs para decisões arquiteturais
+   - Síncrono vs assíncrono?
+   - Qual job scheduler?
+   - Integração com banco: API ou SFTP?
+
+2. Technical spec com APIs, DB schema, security
+
+Pode começar?
+```
+
+---
+
+### Implementation Phase - Backend
+
+**Bom**: Mostra pré-requisitos
+
+```markdown
+@backend-agent
+
+Specs aprovados:
+- Business: ✅
+- Technical: ✅
+- open_questions: [] ✅
+
+Implementar conforme specs:
+1. Entity Payroll + PayrollLine
+2. Service PayrollGenerationService
+3. API POST /api/v1/payrolls/generate
+4. Job scheduled (Quartz)
+5. Integração Banco Brasil
+6. Testes (80%+)
+
+Pode começar?
+```
+
+---
+
+### Implementation Phase - Frontend
+
+**Bom**: Referencia backend pronto
+
+```markdown
+@frontend-agent
+
+Backend completo: POST /api/v1/payrolls/generate ✅
+
+Implementar:
+1. Service PayrollService
+2. Component PayrollGenerationPanel
+3. Integração com EmployeeListComponent
+4. Testes (80%+)
+
+Conforme technical spec.
+Pode começar?
+```
+
+---
+
+### QA Phase
+
+**Bom**: Mostra código pronto
+
+```markdown
+@qa-agent
+
+Implementação pronta:
+- Backend: ✅ 94% coverage, code review OK
+- Frontend: ✅ 90% coverage, code review OK
+
+Validar:
+1. Critérios de aceite (BDD)
+2. Performance < 30s (500 pessoas)
+3. Security (dados bancários)
+4. Retry logic OK?
+
+Relatório QA?
+```
+
+---
+
+### Architect Phase - Decisão
+
+**Bom**: Contexto + alternativas
+
+```markdown
+@architect-agent
+
+QUESTÃO: PostgreSQL → MongoDB?
+
+Context:
+- Projeto cresceu
+- Queries getting complex
+- Precisa flexibilidade
+
+Alternativas:
+A) Continuar PostgreSQL
+B) Adicionar MongoDB (polyglot)
+C) Migrar completamente
+
+Pode criar ADR?
+```
+
+---
+
+## 🎯 Template Universal de Prompt
+
+Use como base:
+
+```markdown
+@agent-name
+
+CONTEXTO:
+[Situação atual]
+
+SPECS:
+- Business: [status]
+- Technical: [status]
+
+PRÉ-REQUISITOS:
+- [ ] Spec X aprovada
+- [ ] open_questions: []
+- [ ] Decisões: [ref]
+
+TAREFA:
+[O que precisa fazer]
+
+ESPERADO:
+[Output esperado]
+```
+
+---
+
+## 📚 Mais Exemplos
+
+Para exemplos **completos e detalhados** (30+), veja:
+→ **[PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md)**
+
+Lá tem:
+- Exemplos reais por fase
+- Bom vs Ruim (anti-patterns)
+- Ciclo completo de projeto
+- Checklist de prompts bons
+
+---
+
+## 🚫 Guard Rails em Ação
+
+### Situação 1: Code sem Spec
+
+```
+Dev: "Vou começar a codificar"
+Sistema: ❌ BLOQUEADO
+
+Motivo: SEM BUSINESS SPEC APROVADA
+Solução: Voltar para discovery-agent
+```
+
+### Situação 2: Perguntas Abertas
+
+```
+Dev: "Vou implementar apesar das dúvidas"
+Sistema: ❌ BLOQUEADO
+
+Motivo: open_questions > 0
+Solução: Responder perguntas em discovery
+```
+
+### Situação 3: Rediscutir Decisão
+
+```
+Dev: "Vamos trocar RabbitMQ por Kafka?"
+Sistema: ❌ EXIJA ADR
+
+Motivo: DECISÃO ARQUITETURAL = ADR OBRIGATÓRIA
+Solução: architect-agent cria ADR-X, aprova, muda decisions.json
+```
+
+---
+
+## 📚 Documentação Completa
+
+| Quando Precisar | Leia |
+|---|---|
+| Exemplos para copiar | [PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md) **← COMECE AQUI!** |
+| Exemplos completos (30+) | [PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md) |
+| Entender fluxo completo | [WORKFLOW-SDD.md](WORKFLOW-SDD.md) |
+| Quick start | [README-SDD.md](README-SDD.md) |
+| Agentes disponíveis | [AGENTS.md](AGENTS.md) |
+| Templates prontos | `/templates/` |
+| Estado atual | `state/progress.json` |
+| Decisões tomadas | `state/decisions.json` |
+| Perguntas abertas | `state/open_questions.json` |
+
+---
+
+## ⚡ TL;DR
+
+```
+1. State SEMPRE (progress.json)
+2. Respeite guard rails
+3. Confiança ≥ 80% = libera
+4. Specs governam (não opinião)
+5. Decisões em ADRs (sem rediscussão)
+6. Testes 80%+ (obrigatório)
+7. Tokens economizados (L0→L1→L2→L3)
+```
+
+---
+
+## 🚀 Começar Agora
+
+1. Leia [PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md) para ver exemplos
+2. Comece com `@discovery-agent` para novo projeto
+3. Siga o workflow: Discovery → Spec → Implementation → QA → Release
+4. Consulte `state/progress.json` sempre que começar
+
+---
+
+**Versão**: 2.0  
+**Importante**: Este é o workflow. Respeite as fases e guard rails.

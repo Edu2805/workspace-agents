@@ -1,0 +1,15 @@
+{
+  "template-example": {
+    "decisions": [
+      {
+        "id": "arch-001",
+        "category": "architecture",
+        "decision": "exemplo",
+        "rationale": "exemplo",
+        "status": "approved",
+        "adr": "ADR-001-template.md"
+      }
+    ],
+    "notes": "Adicione decisões aqui conforme forem tomadas no Discovery"
+  }
+}
