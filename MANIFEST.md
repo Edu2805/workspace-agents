@@ -1,81 +1,281 @@
-# 📋 MANIFEST - Workspace Profissional com Copilot Agents
+# 📋 MANIFEST - Workspace SDD v2.0
 
-**Data**: 24 de maio de 2026  
-**Versão**: 1.0  
-**Status**: ✅ Fase 1 & 2 Concluídas - Pronto para Uso
+**Data**: 31 de maio de 2026  
+**Versão**: 2.0  
+**Status**: ✅ Production-Ready - SDD Completo
 
 ---
 
 ## 📦 Conteúdo Completo
 
-### 🎯 Raíz do Workspace
+### 🎯 Entrada do Workspace (Navegação)
 
 ```
-✅ .agent.md                     (Configuração do agent raiz)
-✅ copilot-instructions.md       (Instruções globais para o Copilot)
-✅ README.md                     (Apresentação principal)
-✅ QUICK_START.md                (Guia 5 minutos para começar)
-✅ AGENTS.md                     (Catálogo de agents e 27 skills)
-✅ SUMMARY.md                    (Sumário de implementação)
-✅ INDEX.md                      (Índice e navegação)
+✅ START.md                      (Bem-vindo + navegação)
+✅ GETTING-STARTED.md            (Setup 2 minutos)
+✅ PROMPTS-QUICK-REFERENCE.md    (⭐ Templates prontos)
+✅ PROMPT-EXAMPLES.md            (30+ exemplos reais)
+✅ STRUCTURE.md                  (Mapa visual)
+✅ INDEX-DOCS.md                 (Índice completo)
+```
+
+### 📚 Documentação Raiz
+
+```
+✅ README.md                     (Apresentação + exemplos)
+✅ SUMMARY.md                    (Resumo de implementação)
 ✅ MANIFEST.md                   (Este arquivo)
+✅ QUICK_START.md                (Quick start 5 minutos)
+✅ ARCHITECTURE.md               (SDD arquitetura + design)
+✅ copilot-instructions.md       (Guard Rails + regras)
+✅ AGENTS.md                     (Agentes disponíveis)
+✅ README-SDD.md                 (Quick reference SDD)
+✅ WORKFLOW-SDD.md               (Fluxo 8 passos detalhado)
 ```
 
-### 📚 Documentação (docs/)
+### 🤖 Agentes Especializados (agents/)
 
 ```
-✅ docs/GUIA_COMPLETO.md         (Guia educacional completo - 8000+ linhas)
-✅ docs/STACK_CONCEPTS.md        (Explicação técnica da stack)
+✅ agents/discovery-agent/
+   ├── .agent.md                (600+ linhas, nunca gera código)
+   └── .instructions.md         (Comportamento)
+
+✅ agents/backend-agent/
+   ├── .agent.md                (Spring Boot 3.x, Java 21)
+   └── .instructions.md         (Padrões + guard rails)
+
+✅ agents/frontend-agent/
+   ├── .agent.md                (Angular 17+, TypeScript)
+   └── .instructions.md         (Padrões + guard rails)
+
+✅ agents/qa-agent/
+   ├── .agent.md                (Testes, validação, 80%+)
+   └── .instructions.md         (Checklist QA)
+
+✅ agents/architect-agent/
+   ├── .agent.md                (ADRs, decisões)
+   └── .instructions.md         (Quando criar ADR)
 ```
 
-### 🤖 Agents Especializados (agents/)
+### 📐 Templates (templates/)
 
 ```
-✅ agents/backend-agent/.agent.md     (Backend - Spring Boot 3.x)
-✅ agents/frontend-agent/.agent.md    (Frontend - Angular 17+)
-✅ agents/devops-agent/.agent.md      (DevOps - Docker, CI/CD, Cloud)
+✅ business-spec-template.md     (Objetivo, regras, UCs, critérios)
+✅ technical-spec-template.md    (APIs, DB schema, security)
+✅ qa-spec-template.md           (Estratégia, BDD, performance)
+✅ release-spec-template.md      (Deploy, rollback, monitoring)
+✅ adr-template.md               (Context, decision, rationale)
+```
+
+### 💾 State Management (state/)
+
+```
+✅ progress.json                 (Fase, blockers, completeness)
+✅ open_questions.json           (Perguntas abertas - bloqueio se > 0)
+✅ decisions.json                (Decisões documentadas)
+✅ assumptions.json              (Assumptions validadas)
+✅ context_summary.md            (L1 layer - mini resumo)
+```
+
+### 📚 Documentação Complementar (docs/)
+
+```
+✅ docs/GUIA_COMPLETO.md         (Guia completo em português)
+✅ docs/STACK_CONCEPTS.md        (Conceitos Spring Boot + Angular)
+✅ docs/MULTI_PROJECT.md         (Gerenciar múltiplos projetos)
 ```
 
 ### 💾 Memory System
 
 ```
-✅ /memories/repo/workspace_conventions.md      (Padrões e convenções)
-✅ /memories/repo/architecture_decisions.md     (Decisões arquiteturais)
-✅ /memories/session/plano_workspace_profissional.md (Rastreamento)
-```
-
-### 📁 Estrutura de Pastas
-
-```
-✅ docs/                         (Documentação)
-✅ agents/                       (Agents especializados)
-   ├── backend-agent/
-   ├── frontend-agent/
-   └── devops-agent/
-⏳ projects/                      (Será criado com exemplos)
-⏳ .github/                       (Será criado com workflows)
+✅ /memories/repo/sdd-workspace-conventions.md
+   └─ Convenções, agentes, guard rails, stack, prompts
 ```
 
 ---
 
-## 📊 Estatísticas
+## 🎯 Estrutura de Pastas (Atual)
 
-| Métrica | Valor |
-|---------|-------|
-| **Arquivos Criados** | 12 .md + 2 memory |
-| **Agents Especializados** | 3 |
-| **Skills Documentadas** | 27 (9 por agent) |
-| **Linhas de Código/Doc** | ~15.000 |
-| **Exemplos de Código** | 25+ |
-| **Diagramas e Fluxos** | 10+ |
+```
+workspace-agents/
+│
+├── 📄 Ponto de Entrada
+│   ├── START.md ⭐
+│   ├── GETTING-STARTED.md
+│   └── PROMPTS-QUICK-REFERENCE.md
+│
+├── 📋 Documentação
+│   ├── README.md (arquitetura SDD)
+│   ├── SUMMARY.md (o que foi entregue)
+│   ├── MANIFEST.md (este arquivo)
+│   ├── README-SDD.md (quick reference)
+│   ├── WORKFLOW-SDD.md (fluxo 8 passos)
+│   ├── copilot-instructions.md (guard rails)
+│   └── AGENTS.md (agentes)
+│
+├── 🤖 agents/ (5 agentes SDD-compliant)
+│   ├── discovery-agent/.agent.md
+│   ├── discovery-agent/.instructions.md
+│   ├── backend-agent/.agent.md
+│   ├── backend-agent/.instructions.md
+│   ├── frontend-agent/.agent.md
+│   ├── frontend-agent/.instructions.md
+│   ├── qa-agent/.agent.md
+│   ├── qa-agent/.instructions.md
+│   ├── architect-agent/.agent.md
+│   └── architect-agent/.instructions.md
+│
+├── 📐 templates/ (5 templates)
+│   ├── business-spec-template.md
+│   ├── technical-spec-template.md
+│   ├── qa-spec-template.md
+│   ├── release-spec-template.md
+│   └── adr-template.md
+│
+├── 💾 state/ (State Management L0→L3)
+│   ├── progress.json
+│   ├── open_questions.json
+│   ├── decisions.json
+│   ├── assumptions.json
+│   └── context_summary.md
+│
+├── 📚 docs/ (Documentação Extra)
+│   ├── GUIA_COMPLETO.md
+│   ├── STACK_CONCEPTS.md
+│   └── MULTI_PROJECT.md
+│
+└── 📁 projects/ (Exemplos de código - futuro)
+```
 
 ---
 
-## 🎓 Conteúdo por Arquivo
+## 📊 Estatísticas Completas
 
-### README.md (⭐⭐⭐ Recomendado)
-**Para**: Primeiro contato com o workspace  
-**Contém**:
+| Categoria | Número |
+|-----------|--------|
+| **Documentação (.md)** | 15 |
+| **Agentes** | 5 |
+| **Arquivos de Agentes** | 11 (.agent.md + .instructions.md) |
+| **Templates** | 5 |
+| **State Files** | 5 |
+| **Prompts de Exemplo** | 30+ |
+| **Guard Rails** | 3 |
+| **Linhas de Documentação** | ~25.000+ |
+
+---
+
+## 🎯 O Que Cada Documento Faz
+
+| Arquivo | Propósito | Tempo | Leitor |
+|---------|-----------|-------|--------|
+| **START.md** | Navegação inicial | 30s | Todos |
+| **PROMPTS-QUICK-REFERENCE.md** ⭐ | Templates prontos | 5 min | Devs |
+| **GETTING-STARTED.md** | Setup 2 minutos | 2 min | Novatos |
+| **README.md** | Apresentação SDD | 10 min | Todos |
+| **WORKFLOW-SDD.md** | Fluxo completo | 15 min | Arquitetos |
+| **PROMPT-EXAMPLES.md** | 30+ exemplos | 20 min | Devs |
+| **copilot-instructions.md** | Guard Rails + regras | 10 min | Todos |
+| **AGENTS.md** | Agentes disponíveis | 10 min | Tech Lead |
+| **templates/** | Criar specs | Sob demanda | Todos |
+| **state/** | Consultar estado | Sempre | Todos |
+
+---
+
+## 🔄 Workflow SDD (8 Passos)
+
+```
+1. REQUISITO
+   └─ Entrada do projeto
+   
+2. DISCOVERY (discovery-agent)
+   └─ Elicita requisitos, calcula confiança (≥80%)
+   
+3. BUSINESS SPEC
+   └─ PO + Tech Lead aprovam
+   
+4. TECHNICAL SPEC (architect-agent cria ADRs)
+   └─ Design review aprova
+   
+5. IMPLEMENTATION
+   └─ backend-agent + frontend-agent codificam
+   
+6. CODE REVIEW
+   └─ 80%+ tests obrigatório
+   
+7. QA (qa-agent valida)
+   └─ Testes funcionam, performance OK, security OK
+   
+8. RELEASE
+   └─ Deploy em produção
+```
+
+---
+
+## 🛡️ 3 Guard Rails Invioláveis
+
+```
+Guard Rail 1:
+  🛑 SEM BUSINESS SPEC APROVADA = SEM CÓDIGO
+     └─ Especificações governam, não opinião
+
+Guard Rail 2:
+  🛑 open_questions > 0 = BLOQUEIO DE IMPLEMENTAÇÃO
+     └─ Perguntas abertas precisam resposta
+
+Guard Rail 3:
+  🛑 DECISÃO ARQUITETURAL = ADR OBRIGATÓRIA
+     └─ Documento TUDO em ADR, nenhuma rediscussão
+```
+
+Ver exemplos em: [copilot-instructions.md](copilot-instructions.md)
+
+---
+
+## 💬 Exemplos de Prompts por Fase
+
+| Fase | Exemplo |
+|------|---------|
+| **Discovery** | "@discovery-agent Feature: X. Context: Y. Pode elicitar?" |
+| **Business Spec** | "@po Business spec pronta. Aprova?" |
+| **Technical Spec** | "@architect-agent ADR para: [...]. Pode criar?" |
+| **Backend** | "@backend-agent Specs ✅. Implementar: [...]. Pode começar?" |
+| **Frontend** | "@frontend-agent Backend ✅. Implementar: [...]. Pode começar?" |
+| **QA** | "@qa-agent Code ✅. Validar: [...]. Relatório?" |
+
+**Mais exemplos**: [PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md)
+
+---
+
+## ⚡ Stack Padrão
+
+- **Backend**: Spring Boot 3.x, Java 21, PostgreSQL, RabbitMQ, Maven, JUnit5
+- **Frontend**: Angular 17+, TypeScript, RxJS, Reactive Forms, Jasmine
+- **DevOps**: Docker, Docker Compose, GitHub Actions
+- **Quality**: 80%+ code coverage obrigatório
+
+---
+
+## 🚀 Próximas Melhorias (Futuro)
+
+- [ ] Criar `projects/` com exemplos práticos (Spring + Angular + Docker)
+- [ ] Adicionar `.github/workflows/` com CI/CD pronto
+- [ ] Criar vídeos tutoriais
+- [ ] Publicar no GitHub público
+
+---
+
+## 📝 Versão History
+
+| Versão | Data | O Que Mudou |
+|--------|------|-----------|
+| 1.0 | 24/05/2026 | Workspace profissional com 3 agents |
+| 2.0 | 31/05/2026 | SDD completo: 5 agents, state management, guard rails, 30+ prompts |
+
+---
+
+**Status**: ✅ Production-Ready  
+**Atualizado**: 31 de maio de 2026  
+**Mantido por**: GitHub Copilot
 - Visão geral do workspace
 - Stack tecnológica
 - 3 agents + descrição

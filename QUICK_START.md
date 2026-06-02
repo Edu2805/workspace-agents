@@ -1,161 +1,239 @@
-# 🚀 Guia de Início Rápido (5 minutos)
+# 🚀 Quick Start - SDD (5 minutos)
 
 ## ⏱️ Próximos 5 Minutos
 
-Siga este guia para começar AGORA.
+Você vai estar pronto para usar o workspace SDD.
 
 ---
 
 ## Minuto 1️⃣ : Entenda o Conceito
 
-Este workspace tem **3 Agents especializados**:
+Este workspace tem **5 Agentes Especializados** em um fluxo SDD:
 
 ```
-┌─────────────┐  ┌─────────────┐  ┌──────────────┐
-│  Backend    │  │  Frontend   │  │   DevOps     │
-│  Agent 🔧   │  │  Agent 🎨   │  │   Agent 🚀   │
-└─────────────┘  └─────────────┘  └──────────────┘
- Spring Boot     Angular 17+       Docker/CI-CD
- Java 17/21      TypeScript 5      Cloud Deploy
- PostgreSQL      RxJS 7            Kubernetes
+DISCOVERY-AGENT
+    ↓ (Requisitos elicitados)
+BUSINESS SPEC (Aprovação PO)
+    ↓ (Spec aprovada)
+ARCHITECT-AGENT
+    ↓ (ADRs criados)
+BACKEND-AGENT + FRONTEND-AGENT
+    ↓ (Código pronto, 80%+ testes)
+QA-AGENT
+    ↓ (Tudo validado)
+RELEASE (Produção)
 ```
-
-Cada agent tem **9 skills** (componentes reutilizáveis).
 
 ---
 
-## Minuto 2️⃣ : Abra o Workspace
+## Minuto 2️⃣: Abra o Workspace
 
 1. Abra VS Code
-2. Abra a pasta: `/Users/eduardo/Documents/Programacao/Projetos/IA/workspace-agents`
-3. VS Code deve reconhecer `.agent.md` e `copilot-instructions.md`
+2. Pasta: `/Users/eduardo/Documents/Programacao/Projetos/IA/workspace-agents`
+3. Verifique: `START.md` + `copilot-instructions.md` + agentes em `agents/`
 
-**Resultado esperado**: Copilot Sidebar deve aparecer com contexto do workspace.
+**Esperado**: Copilot reconhece o contexto SDD.
 
 ---
 
-## Minuto 3️⃣ : Invoque Seu Primeiro Agent
+## Minuto 3️⃣: Comece um Projeto
 
-### Opção A: Criar Backend (Recomendado para começar)
+### Opção 1: Discovery (Recomendado - COMECE AQUI!)
 
-Abra o **Copilot Chat** (Cmd+Shift+I) e escreva:
+Abra **Copilot Chat** (Cmd+Shift+I) e envie:
 
 ```
-@backend-agent crie uma simples API REST com endpoint GET /hello que retorna JSON {"message": "Hello World"}
+@discovery-agent
+
+Feature: Sistema de Gestão de Projetos
+
+Context:
+- 50 usuários
+- Controlar tarefas e prazos
+- Integra com email para notificações
+
+Pode elicitar os requisitos?
 ```
 
 **O que esperar:**
-- Agent entende que é Backend
-- Cria estrutura Spring Boot 3.x
-- Gera código exemplo
-- Explica o que foi feito
+- Agent faz perguntas estruturadas
+- Você responde
+- Agent calcula confiança
+- Gera business spec quando ≥80%
 
 ---
 
-### Opção B: Criar Frontend
+### Opção 2: Depois - Implementação Backend
+
+Após business spec aprovada:
 
 ```
-@frontend-agent crie um componente Angular simples que exibe um contador (+ e -)
-```
+@backend-agent
 
-**O que esperar:**
-- Agent cria componente standalone
-- Template com incrementar/decrementar
-- TypeScript tipado
-- Teste Jasmine
+Specs aprovados:
+- Business: ✅
+- Technical: ✅
+- open_questions: []
 
----
+Implementar:
+1. Entidade Project + Task
+2. Service ProjectService
+3. API POST /api/v1/projects (criar)
+4. API GET /api/v1/projects (listar)
+5. Testes JUnit5 (80%+)
 
-### Opção C: Dockerizar
-
-```
-@devops-agent crie um Docker Compose local com Spring API + Postgres + Redis
-```
-
-**O que esperar:**
-- Agent cria docker-compose.yml
-- Serviços configurados corretamente
-- Volumes e networks
-- Pronto para rodar
-
----
-
-## Minuto 4️⃣ : Explore Documentação
-
-Abra estes arquivos para entender melhor:
-
-| Arquivo | Para | Tempo |
-|---------|------|-------|
-| `README.md` | Visão geral | 2 min |
-| `AGENTS.md` | Ver todos os 27 skills | 5 min |
-| `docs/GUIA_COMPLETO.md` | Entender tudo | 15 min |
-| `agents/backend-agent/.agent.md` | Conhecer backend | 5 min |
-| `agents/frontend-agent/.agent.md` | Conhecer frontend | 5 min |
-| `agents/devops-agent/.agent.md` | Conhecer devops | 5 min |
-
----
-
-## Minuto 5️⃣ : Use Skills
-
-Se quiser ser mais específico, use skills:
-
-### Backend Skills
-```
-@backend-agent use skill: setup-spring-boot com nome "meu-projeto"
-
-@backend-agent use skill: jpa-entity-generator para Produto com campos (nome, preco, descricao)
-
-@backend-agent use skill: rest-api-scaffold para Produto
-
-@backend-agent use skill: security-setup com JWT
-```
-
-### Frontend Skills
-```
-@frontend-agent use skill: setup-angular com nome "meu-app"
-
-@frontend-agent use skill: component-scaffold para ListaProdutos
-
-@frontend-agent use skill: service-scaffold para ProdutoService consumindo /api/produtos
-
-@frontend-agent use skill: form-builder para CriarProduto
-```
-
-### DevOps Skills
-```
-@devops-agent use skill: docker-setup para aplicação Spring Boot
-
-@devops-agent use skill: compose-multi-service para [API, Postgres, Redis, RabbitMQ]
-
-@devops-agent use skill: github-actions para build-test-deploy
-
-@devops-agent use skill: azure-deploy para ambiente produção
+Pode começar?
 ```
 
 ---
 
-## 🎯 3 Cenários Recomendados para Começar
+### Opção 3: Depois - Implementação Frontend
 
-### Cenário 1: "Quero criar um projeto Backend" (25 min)
+```
+@frontend-agent
 
-```bash
-# Passo 1: Criar projeto
-@backend-agent use skill: setup-spring-boot com nome "meu-backend"
+Backend pronto: ✅
 
-# Passo 2: Criar entidade
-@backend-agent use skill: jpa-entity-generator para Usuario com campos (nome, email, senha)
+Implementar:
+1. Service ProjectService (HttpClient)
+2. Component ProjectListComponent
+3. Form de criar projeto
+4. Testes Jasmine (80%+)
 
-# Passo 3: Criar API
-@backend-agent use skill: rest-api-scaffold para Usuario
-
-# Passo 4: Adicionar segurança
-@backend-agent use skill: security-setup com JWT
-
-# Passo 5: Escrever teste
-@backend-agent use skill: test-unit para UsuarioService
+Pode começar?
 ```
 
-**Aprendizado**: Como estruturar backend profissional com Spring Boot.
+---
+
+## Minuto 4️⃣: Use o State
+
+Sempre consulte o estado antes de agir:
+
+```
+state/progress.json         ← Fase, blockers
+state/open_questions.json   ← Perguntas abertas
+state/decisions.json        ← Decisões já tomadas
+state/context_summary.md    ← Resumo mini
+```
+
+**Dica**: Se estiver em dúvida, consulte esses arquivos!
+
+---
+
+## Minuto 5️⃣: Guard Rails
+
+Lembre-se dos 3 invioláveis:
+
+```
+1️⃣ SEM BUSINESS SPEC APROVADA = SEM CÓDIGO
+   └─ Volte para discovery-agent se não tiver spec
+
+2️⃣ open_questions > 0 = BLOQUEIO
+   └─ Responda perguntas abertas primeiro
+
+3️⃣ DECISÃO ARQUITETURAL = ADR OBRIGATÓRIA
+   └─ Use @architect-agent para criar ADR
+```
+
+Ver detalhes: [copilot-instructions.md](copilot-instructions.md#-guard-rails-em-ação)
+
+---
+
+## 📚 Próximos Passos---
+
+## 📚 Próximos Passos Recomendados
+
+### Se Quer Entender Melhor
+
+1. Leia: [PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md) (5 min)
+2. Leia: [WORKFLOW-SDD.md](WORKFLOW-SDD.md) (15 min)
+3. Leia: [README.md](README.md) (10 min)
+
+### Se Quer Começar Codificando
+
+1. Use: `@discovery-agent` para elicitar requisitos
+2. Após spec aprovada, use: `@backend-agent` ou `@frontend-agent`
+3. Consulte: [PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md) para ver padrões
+
+### Se Tiver Dúvida
+
+1. Consulte: [copilot-instructions.md](copilot-instructions.md) (Guard Rails)
+2. Consulte: `state/progress.json` (estado atual)
+3. Navegue: [INDEX-DOCS.md](INDEX-DOCS.md) ou [STRUCTURE.md](STRUCTURE.md)
+
+---
+
+## 🎯 3 Exemplos Práticos para Começar
+
+### Exemplo 1: Feature de Pedidos (Completa)
+
+**Dia 1: Discovery**
+```
+@discovery-agent
+Feature: Gestão de Pedidos Online
+Context: E-commerce, 100 clientes/dia, integra com pagamento
+Pode elicitar?
+```
+
+**Dia 2: Especificação**
+```
+Respostas às perguntas + Business spec pronto
+@po Aprova a business spec?
+```
+
+**Dia 3: Arquitetura**
+```
+@architect-agent
+ADRs necessários: 
+- Como persistir pedidos?
+- Como integrar pagamento?
+- Como notificar cliente?
+Pode criar?
+```
+
+**Dias 4-5: Implementação**
+```
+@backend-agent Specs ✅. Implementar orders API. Pode começar?
+@frontend-agent Backend ✅. Implementar tela de pedidos. Pode começar?
+```
+
+**Dia 6: QA**
+```
+@qa-agent Code ✅. Validar ordem de pedido. Relatório?
+```
+
+**Dia 7: Release**
+```
+Deploy em produção
+```
+
+---
+
+## ✅ Checklist: Está Pronto?
+
+Antes de começar, verifique:
+
+- [ ] Copilot ativado no VS Code
+- [ ] Pasta `workspace-agents` aberta
+- [ ] Copilot reconhece `.agent.md`
+- [ ] Leu [GETTING-STARTED.md](GETTING-STARTED.md) ou [START.md](START.md)
+- [ ] Sabe qual prompt usar (em [PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md))
+
+**Se tudo OK**: Você está pronto! Comece com `@discovery-agent`.
+
+---
+
+## 🔗 Recursos Úteis
+
+- **Templates**: `templates/` (business-spec, technical-spec, adr, qa-spec, release-spec)
+- **State**: `state/` (consulte sempre!)
+- **Exemplos**: [PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md) (30+ exemplos reais)
+- **Regras**: [copilot-instructions.md](copilot-instructions.md) (Guard Rails)
+
+---
+
+**Versão**: 2.0 (SDD)  
+**Atualizado**: 31 de maio de 2026
 
 ---
 

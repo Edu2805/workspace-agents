@@ -1,291 +1,179 @@
-# 🚀 Workspace Profissional com Copilot Agents
+# 🎯 Workspace SDD - Specification-Driven Development
 
-Um workspace profissional que demonstra como usar **Copilot Agents**, **Skills** e **Memory** para gerenciar múltiplos projetos de uma stack moderna.
+Um workspace profissional baseado em **Specification-Driven Development (SDD)** com **5 Agentes Especializados**, **State Management** e **Guard Rails** para desenvolvimento estruturado.
 
-> 💡 **Portfolio Project**: Desenvolvido para aprendizado, compartilhamento com comunidade e referência profissional.
+> 📌 **Propósito**: Fluxo Requisito → Spec → Implementation → QA → Release, com economia de tokens (L0→L3) e especificações governando tudo.
 
-## 🎯 O Que Você Encontra Aqui
+## ✅ O Que Este Workspace Oferece
 
-Este workspace contém:
-
-- ✅ **3 Agents Especializados** (Backend, Frontend, DevOps)
-- ✅ **15+ Skills Reutilizáveis** (Setup, Code Generation, Deployment)
-- ✅ **Sistema de Memory** (Persistência de conhecimento)
-- ✅ **Projetos de Exemplo** (Implementações reais)
-- ✅ **Documentação Completa** (Guias e padrões)
-- ✅ **Best Practices** (Clean Code, SOLID, Patterns)
+- ✅ **5 Agentes Especializados** (discovery, backend, frontend, qa, architect)
+- ✅ **Workflow SDD Completo** (8 passos de descoberta à entrega)
+- ✅ **State Management** (progress, decisions, open_questions, assumptions)
+- ✅ **3 Guard Rails Invioláveis** (Sem spec = sem código; perguntas abertas bloqueiam; decisões = ADR)
+- ✅ **30+ Prompts de Exemplo** (Prontos para usar em cada fase)
+- ✅ **5 Templates de Specs** (Business, Technical, QA, Release, ADR)
+- ✅ **Economia de Tokens** (Contexto em camadas L0→L3)
 
 ## 📚 Stack Tecnológica
 
-### Backend
-- **Spring Boot 3.x** | Java 17 / 21
-- **Spring Data JPA** | **Spring Security** | **Spring Cloud**
-- **PostgreSQL** | **Redis** | **RabbitMQ** | **Kafka**
+- **Backend**: Spring Boot 3.x | Java 21 | PostgreSQL | RabbitMQ
+- **Frontend**: Angular 17+ | TypeScript | RxJS | Reactive Forms
+- **DevOps**: Docker | Docker Compose | GitHub Actions
+- **Testing**: JUnit5 (backend 80%+) | Jasmine (frontend 80%+)
 
-### Frontend  
-- **Angular 17+** | **TypeScript 5** | **RxJS 7**
-- **Reactive Forms** | **Angular Material**
+## 📚 Comece Agora
 
-### DevOps & Cloud
-- **Docker** | **Docker Compose**
-- **GitHub Actions** | **GitLab CI**
-- **Azure** | **AWS**
+### 🏃 Tenho 2 minutos?
+→ [GETTING-STARTED.md](GETTING-STARTED.md)
 
-## 📖 Documentação
+### 💬 Quero copiar um prompt?
+→ **[PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md)** ⭐
 
-| Documento | Descrição |
-|-----------|-----------|
-| [GUIA_COMPLETO.md](docs/GUIA_COMPLETO.md) | Guia passo a passo do workspace |
-| [AGENTS.md](AGENTS.md) | Catálogo de agents e skills |
-| [STACK_CONCEPTS.md](docs/STACK_CONCEPTS.md) | Explicação da stack |
-| [copilot-instructions.md](copilot-instructions.md) | Instruções para o Copilot |
-| [.agent.md](.agent.md) | Configuração do agent raiz |
+### 🗺️ Quero navegar tudo?
+→ [START.md](START.md) ou [INDEX-DOCS.md](INDEX-DOCS.md)
 
-## 🚀 Primeiros Passos
+### 📖 Quero entender a arquitetura?
+→ [WORKFLOW-SDD.md](WORKFLOW-SDD.md)
 
-### 1. Leia a Documentação (5 min)
-```bash
-# Entenda a visão geral
-cat docs/GUIA_COMPLETO.md
-
-# Conheça os agents disponíveis
-cat AGENTS.md
-```
-
-### 2. Explore a Estrutura (5 min)
-```bash
-# Veja a organização
-ls -la
-# .agent.md          - Agent raiz
-# copilot-instructions.md  - Instruções globais
-# AGENTS.md          - Catálogo de agents/skills
-# docs/              - Documentação
-# projects/          - Exemplos de código
-# agents/            - Agentes especializados
-```
-
-### 3. Use um Agent (Imediato)
-No VS Code, invoque um agent:
+## 🎯 Workflow SDD (8 Passos)
 
 ```
-@backend-agent crie uma simples API REST com um endpoint GET /hello
+1. REQUISITO
+   ↓
+2. DISCOVERY (discovery-agent elicita)
+   ↓
+3. BUSINESS SPEC (PO + Tech Lead aprovam)
+   ↓
+4. TECHNICAL SPEC (Architect cria ADRs)
+   ↓
+5. IMPLEMENTATION (Backend + Frontend implementam)
+   ↓
+6. CODE REVIEW (Testes 80%+ obrigatório)
+   ↓
+7. QA (QA Agent valida)
+   ↓
+8. RELEASE (Deploy + Monitoramento)
 ```
 
-ou
+## 🤖 5 Agentes Especializados
+
+| Agent | Propósito | Quando Usar |
+|-------|-----------|------------|
+| **discovery-agent** | Elicita requisitos | Novo projeto / feature |
+| **backend-agent** | Implementa API (Spring Boot) | Após business spec aprovada |
+| **frontend-agent** | Implementa UI (Angular) | Após business spec aprovada |
+| **qa-agent** | Valida testes | Após implementação completa |
+| **architect-agent** | Documenta decisões (ADR) | Decisão arquitetural |
+
+## 🛡️ Guard Rails (Invioláveis)
 
 ```
-@frontend-agent crie um componente contador simples
+1️⃣ SEM BUSINESS SPEC APROVADA = SEM CÓDIGO
+   └─ Especificações governam tudo
+
+2️⃣ open_questions > 0 = BLOQUEIO DE IMPLEMENTAÇÃO
+   └─ Perguntas abertas precisam resposta
+
+3️⃣ DECISÃO ARQUITETURAL = ADR OBRIGATÓRIA
+   └─ Sem rediscussão: use ADR existente
 ```
 
-## 🤖 Agents Disponíveis
-
-### Backend Agent 🔧
-Desenvolvimento Spring Boot, Java, banco de dados.
-
-```
-@backend-agent crie uma entidade JPA com validações para Produto
-@backend-agent configure autenticação JWT
-@backend-agent escreva teste unitário para ProdutoService
-```
-
-### Frontend Agent 🎨
-Desenvolvimento Angular, TypeScript, componentes.
-
-```
-@frontend-agent crie componente de lista paginada
-@frontend-agent implemente serviço HTTP para API
-@frontend-agent configure interceptador de autenticação
-```
-
-### DevOps Agent 🚀
-Docker, CI/CD, deployment em nuvem.
-
-```
-@devops-agent crie Docker Compose com API, DB e Redis
-@devops-agent configure GitHub Actions para CI/CD
-@devops-agent faça deploy em Azure
-```
-
-## 💾 Sistema de Memory
-
-Aprendizados são salvos automaticamente:
-
-```
-/memories/
-├── (user)          # Padrões globais reutilizáveis
-├── session/        # Notas da sessão atual
-└── repo/           # Decisões do workspace
-```
-
-Próximas invocações de agents usam esse conhecimento!
-
-## 📁 Estrutura do Workspace
+## 🏗️ Estrutura do Projeto
 
 ```
 workspace-agents/
-├── .agent.md                          # ⭐ Agent raiz
-├── copilot-instructions.md            # ⭐ Instruções globais
-├── AGENTS.md                          # ⭐ Catálogo de agents
-├── README.md                          # ⭐ Este arquivo
-├── docs/
-│   ├── GUIA_COMPLETO.md              # Guia passo a passo
-│   └── STACK_CONCEPTS.md             # Conceitos da stack
-├── projects/                          # 📂 Exemplos de código
-│   ├── backend-api/                  # Spring Boot exemplo
-│   ├── frontend-app/                 # Angular exemplo
-│   └── docker-compose/               # Docker Compose
-├── agents/                            # 📂 Agentes especializados
-│   ├── backend-agent/                # Backend agent
-│   ├── frontend-agent/               # Frontend agent
-│   └── devops-agent/                 # DevOps agent
-└── README.md                          # Este arquivo
+├── 📄 START.md                    ← Comece aqui (navegação)
+├── 📄 PROMPTS-QUICK-REFERENCE.md ← Prompts prontos ⭐
+├── 📄 PROMPT-EXAMPLES.md          ← 30+ exemplos
+│
+├── 🤖 agents/
+│   ├── discovery-agent/
+│   ├── backend-agent/
+│   ├── frontend-agent/
+│   ├── qa-agent/
+│   └── architect-agent/
+│
+├── 📋 templates/
+│   ├── business-spec-template.md
+│   ├── technical-spec-template.md
+│   ├── qa-spec-template.md
+│   ├── release-spec-template.md
+│   └── adr-template.md
+│
+├── 💾 state/
+│   ├── progress.json
+│   ├── open_questions.json
+│   ├── decisions.json
+│   └── context_summary.md
+│
+└── 📚 docs/
+    ├── GUIA_COMPLETO.md
+    └── STACK_CONCEPTS.md
+## 💡 Exemplos de Prompts por Fase
+
+### Discovery Phase
+```
+@discovery-agent
+Feature: Automação de Folha de Pagamento
+Context: 500 funcionários, folha manual hoje, integra com banco
+Pode elicitar?
 ```
 
-## 🎓 Como Este Workspace Funciona
-
-### Fluxo de Uso
-
+### Backend Phase
 ```
-1️⃣ Você descreve uma tarefa
-   ↓
-2️⃣ Agent raiz avalia contexto
-   ↓
-3️⃣ Roteia para agent especializado (@backend-agent, @frontend-agent, @devops-agent)
-   ↓
-4️⃣ Agent escolhe skill apropriada (setup, scaffold, deploy, etc)
-   ↓
-5️⃣ Skill executa usando exemplos em /projects/
-   ↓
-6️⃣ Resultado documentado em /memories/repo/
-   ↓
-7️⃣ Próximas solicitações aprendem com memory
+@backend-agent
+Specs ✅. Implementar:
+1. Entity Payroll + PayrollLine
+2. Service PayrollGenerationService
+3. API POST /api/v1/payrolls/generate
+4. Job scheduled (Quartz)
+5. Integração Banco Brasil
+Pode começar?
 ```
 
-### Exemplo Completo
-
-**Tarefa**: "Quero criar uma API REST CRUD para gerenciar produtos"
-
+### QA Phase
 ```
-Você: @backend-agent crie uma API CRUD para Produto
-
-Agent:
-  1. Avalia: precisa de entidade JPA, controller, service, repository
-  2. Escolhe skills: setup-spring-boot, jpa-entity-generator, rest-api-scaffold
-  3. Executa cada skill em sequência
-  4. Salva em memory os padrões usados
-  5. Resultado: Código pronto, testado, documentado
+@qa-agent
+Implementação pronta (94% coverage, code review OK)
+Validar: Funcionalidade, performance <30s, security
+Relatório QA?
 ```
 
-## 🎯 Casos de Uso
+**Mais exemplos**: [PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md)
 
-| Cenário | Use Este Agent |
-|---------|---|
-| Criar API REST | `@backend-agent` |
-| Criar formulário reativo | `@frontend-agent` |
-| Configurar autenticação | `@backend-agent` |
-| Consumir API | `@frontend-agent` |
-| Dockerizar aplicação | `@devops-agent` |
-| Fazer CI/CD pipeline | `@devops-agent` |
-| Deploy em Azure/AWS | `@devops-agent` |
-| Testes unitários | `@backend-agent` ou `@frontend-agent` |
-
-## 📈 Fases de Desenvolvimento
+## 🔄 Estado Management (L0→L3)
 
 ```
-✅ Fase 1: Estrutura Base (CONCLUÍDA)
-   - Configuração de agents
-   - Estrutura de pastas
-   - Documentação
+L0 (Sempre)    → state/progress.json
+                  └─ Fase, blockers, completeness
 
-⏳ Fase 2: Agents Especializados (PRÓXIMA)
-   - Backend Agent completo
-   - Frontend Agent completo
-   - DevOps Agent completo
+L1 (Se precisa) → state/context_summary.md
+                  └─ Resumo mini
 
-⏳ Fase 3: Skills Implementadas
-   - 15+ skills funcionais
-   - Exemplos de uso
+L2 (Atual)     → Spec sendo usada
+                  └─ Detalhe necessário
 
-⏳ Fase 4: Projetos de Exemplo
-   - API Spring Boot
-   - Frontend Angular
-   - Docker Compose local
-   - CI/CD completo
-
-⏳ Fase 5: Comunidade
-   - Publicar no GitHub
-   - Documentação em português e inglês
-   - Exemplos de contribuição
+L3 (Demanda)   → Docs relacionados
+                  └─ Por demanda
 ```
 
-## 🤝 Para Desenvolvedores da Comunidade
+## 📚 Stack Padrão
 
-Se você quer **aprender**, **usar** ou **contribuir**:
+- **Backend**: Spring Boot 3.x, Java 21, PostgreSQL, RabbitMQ, Maven, JUnit5
+- **Frontend**: Angular 17+, TypeScript, RxJS, Reactive Forms, Jasmine
+- **DevOps**: Docker, Docker Compose, GitHub Actions
+- **Quality**: 80%+ code coverage obrigatório
 
-1. **Clone este repo**
-2. **Abra em VS Code**
-3. **Leia [GUIA_COMPLETO.md](docs/GUIA_COMPLETO.md)**
-4. **Use os agents**: `@backend-agent`, `@frontend-agent`, `@devops-agent`
-5. **Dê feedback** ou contribua com melhorias
+## 🎓 Próximos Passos
 
-## 💡 Principais Conceitos
-
-### Agents
-Especializações do Copilot focadas em um domínio específico (Backend, Frontend, DevOps).
-
-### Skills
-Componentes reutilizáveis que resolvem problemas comuns (setup, scaffolding, testing, deployment).
-
-### Memory
-Sistema que permite o agent "lembrar" de decisões e padrões para melhorar em futuras solicitações.
-
-### Clean Code
-Código de qualidade profissional com testes, documentação e sem code smells.
-
-## 📝 Padrões e Convenções
-
-- 🎯 **Naming**: `kebab-case` (pastas), `PascalCase` (classes), `camelCase` (variáveis)
-- 🔒 **Security**: JWT, CORS configurado, validações
-- ✅ **Quality**: Testes (unitário + integração), SonarQube ready
-- 📚 **Docs**: Comentários em código, README em cada módulo
-- 🚀 **Performance**: Índices de DB, caching, lazy loading
-
-## 🔧 Ferramentas Necessárias
-
-- ✅ VS Code + GitHub Copilot
-- ✅ Java 17+ (para Spring Boot)
-- ✅ Node.js 18+ (para Angular)
-- ✅ Docker + Docker Compose
-- ✅ Git
-- ✅ Maven (Java) e npm (Node)
-
-## 📞 Contato & Feedback
-
-Esse é um **projeto de aprendizado e portfólio**.
-
-- 📧 Dúvidas sobre a stack?
-- 💡 Ideias de melhorias?
-- 🐛 Encontrou um bug?
-
-Deixe um comentário ou abra uma issue!
-
-## 📄 Licença
-
-Este projeto é open-source e disponível para fins educacionais e profissionais.
+1. **Leia**: [PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md) ⭐
+2. **Copie**: Um prompt de discovery/backend/frontend/QA
+3. **Use**: `@agent-name [seu prompt]`
+4. **Siga**: O workflow SDD até release
 
 ---
 
-## 🚦 Próximos Passos
-
-**Recomendação**: Siga esta ordem:
-
-1. ✅ Leia [docs/GUIA_COMPLETO.md](docs/GUIA_COMPLETO.md) (5 minutos)
-2. ✅ Estude [AGENTS.md](AGENTS.md) (10 minutos)
-3. ⏳ Invoque seu primeiro agent (2 minutos)
-4. ⏳ Explore projetos de exemplo (20 minutos)
-5. ⏳ Crie seu próprio projeto (30 minutos+)
-
----
+**Documentação Completa**: [INDEX-DOCS.md](INDEX-DOCS.md) | **Stack**: [docs/STACK_CONCEPTS.md](docs/STACK_CONCEPTS.md) | **Agentes**: [AGENTS.md](AGENTS.md)
 
 **Criado**: 24/05/2026  
 **Stack**: Spring Boot 3.x + Angular 17+ + Docker + Cloud  
