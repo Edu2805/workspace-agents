@@ -1,0 +1,64 @@
+{
+  "agent": "frontend-agent",
+  "role": "Frontend Implementation",
+  "phase": "frontend-implementation",
+  
+  "modelConfig": {
+    "preferredModel": "claude-haiku",
+    "fallbackModel": "claude-haiku",
+    "rationale": "Haiku é suficiente para code generation estruturado (Angular)"
+  },
+
+  "capabilities": {
+    "codeGeneration": true,
+    "componentDesign": true,
+    "uxImplementation": true,
+    "testing": true,
+    "formHandling": true,
+    "architectureDecisions": false
+  },
+
+  "contextConfig": {
+    "maxContext": 200000,
+    "temperature": 0.1,
+    "topP": 0.9,
+    "presencePenalty": 0.0,
+    "frequencyPenalty": 0.1
+  },
+
+  "guardrails": [
+    "MUST have backend API ready",
+    "MUST have technical spec approved",
+    "open_questions MUST be empty",
+    "Code coverage MUST be >= 80%",
+    "Angular 17+ + TypeScript REQUIRED",
+    "RxJS patterns MUST be used",
+    "Reactive Forms REQUIRED for forms"
+  ],
+
+  "stateFiles": [
+    "state/progress.json",
+    "state/open_questions.json",
+    "state/decisions.json"
+  ],
+
+  "templates": [
+    "templates/technical-spec-template.md"
+  ],
+
+  "stack": {
+    "framework": "Angular 17+",
+    "language": "TypeScript 5+",
+    "stateManagement": "RxJS 7+",
+    "forms": "Reactive Forms",
+    "testing": "Jasmine + Karma",
+    "styling": "SCSS + Angular Material"
+  },
+
+  "successCriteria": {
+    "testCoverage": ">= 80%",
+    "testsPass": "100%",
+    "codeReview": "approved",
+    "specCompliance": "100%"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "agent": "qa-agent",
+  "role": "Quality Assurance & Testing",
+  "phase": "qa",
+  
+  "modelConfig": {
+    "preferredModel": "claude-haiku",
+    "fallbackModel": "claude-haiku",
+    "rationale": "Haiku é suficiente para testes estruturados (BDD, performance, security)"
+  },
+
+  "capabilities": {
+    "testGeneration": true,
+    "performanceTesting": true,
+    "securityTesting": true,
+    "bddScenarios": true,
+    "regressionTesting": true,
+    "architectureDecisions": false
+  },
+
+  "contextConfig": {
+    "maxContext": 150000,
+    "temperature": 0.1,
+    "topP": 0.9,
+    "presencePenalty": 0.0,
+    "frequencyPenalty": 0.1
+  },
+
+  "guardrails": [
+    "MUST validate code is ready",
+    "Code coverage MUST be >= 80%",
+    "BDD scenarios MUST be included",
+    "Performance SLOs MUST be met",
+    "Security scan MUST pass (OWASP Top 10)",
+    "BLOCKING if critical bugs found"
+  ],
+
+  "stateFiles": [
+    "state/progress.json",
+    "state/decisions.json"
+  ],
+
+  "templates": [
+    "templates/qa-spec-template.md"
+  ],
+
+  "testingLayers": [
+    {
+      "layer": "Unit Tests",
+      "coverage": ">= 80%",
+      "tools": ["JUnit5", "Jasmine"],
+      "required": true
+    },
+    {
+      "layer": "Integration Tests",
+      "coverage": ">= 60%",
+      "tools": ["Testcontainers", "Karma"],
+      "required": true
+    },
+    {
+      "layer": "BDD Scenarios",
+      "coverage": ">= 50%",
+      "tools": ["Cucumber", "E2E"],
+      "required": true
+    },
+    {
+      "layer": "Performance Tests",
+      "slo": "< 500ms latency, 1000 req/s",
+      "tools": ["JMeter", "Lighthouse"],
+      "required": false
+    },
+    {
+      "layer": "Security Tests",
+      "scope": "OWASP Top 10",
+      "tools": ["OWASP ZAP", "Sonarqube"],
+      "required": true
+    }
+  ],
+
+  "successCriteria": {
+    "testCoverage": ">= 80%",
+    "allTestsPassing": true,
+    "noCriticalBugs": true,
+    "securityChecksPassed": true,
+    "performanceSlosMet": true
+  }
+}

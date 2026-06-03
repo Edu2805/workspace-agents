@@ -45,6 +45,8 @@ INDEX.md - Este arquivo
 ```
 WORKFLOW-SDD.md - Fluxo completo (8 passos)
 README-SDD.md - Quick reference SDD
+MODEL-ROUTING.md - 🆕 Sistema de roteamento inteligente
+ROUTER-GUIDE.md - 🆕 Exemplos práticos de roteamento
 PROMPT-EXAMPLES.md - 30+ exemplos reais
 STRUCTURE.md - Mapa visual
 INDEX-DOCS.md - Índice completo com matriz

@@ -84,6 +84,59 @@ L3: docs relacionados (carregue por demanda)
 
 ---
 
+## 🎯 Model Routing - Seleção Automática de Modelos
+
+**Arquivo de Configuração**: [model-router.json](model-router.json)
+
+Cada fase usa o **modelo mais apropriado**:
+
+### Modelo por Fase
+
+| Fase | Agente | Modelo | Rationale |
+|------|--------|--------|-----------|
+| **Discovery** | discovery-agent | **Sonnet** | Raciocínio profundo, perguntas estruturadas |
+| **Architecture** | architect-agent | **Sonnet** | Análise de trade-offs, decisões complexas |
+| **Backend** | backend-agent | **Haiku** | Code generation estruturado (90% mais barato) |
+| **Frontend** | frontend-agent | **Haiku** | Code generation estruturado (90% mais barato) |
+| **QA** | qa-agent | **Haiku** | Testes estruturados (90% mais barato) |
+| **Release** | devops-agent | **Haiku** | Deployment tasks (90% mais barato) |
+
+### Fallback Mechanism
+
+```
+Se Sonnet indisponível:
+  → Usa Haiku (fallback automático)
+  → Qualidade reduzida ~10%
+  → Continua execução
+
+Se ambos indisponível:
+  → Queue na fila (TTL 300s, 3 retries)
+  → Aguarda modelo ficar disponível
+  → Tenta novamente
+
+Se tudo indisponível:
+  → Retorna erro
+  → Mensagem: "Tente em 5 minutos"
+```
+
+### Como Ativa Roteamento
+
+```
+Opção 1: Router Automático (Recomendado)
+@router-agent discovery
+Feature: X
+Pode elicitar?
+
+Opção 2: Agente Direto (Manual - especificando fase)
+@discovery-agent [com model.json do agente]
+Feature: X
+Pode elicitar?
+```
+
+**Ver detalhes**: [MODEL-ROUTING.md](MODEL-ROUTING.md)
+
+---
+
 ## 💬 Exemplos de Prompts - Fase Inicial
 
 ### Discovery Phase

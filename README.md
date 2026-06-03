@@ -8,11 +8,12 @@ Um workspace profissional baseado em **Specification-Driven Development (SDD)** 
 
 - ✅ **5 Agentes Especializados** (discovery, backend, frontend, qa, architect)
 - ✅ **Workflow SDD Completo** (8 passos de descoberta à entrega)
+- ✅ **Router Inteligente** (Seleção automática de modelo: Sonnet para discovery/architecture, Haiku para implementação)
 - ✅ **State Management** (progress, decisions, open_questions, assumptions)
 - ✅ **3 Guard Rails Invioláveis** (Sem spec = sem código; perguntas abertas bloqueiam; decisões = ADR)
 - ✅ **30+ Prompts de Exemplo** (Prontos para usar em cada fase)
 - ✅ **5 Templates de Specs** (Business, Technical, QA, Release, ADR)
-- ✅ **Economia de Tokens** (Contexto em camadas L0→L3)
+- ✅ **Economia de Tokens** (Contexto em camadas L0→L3 + modelo routing)
 
 ## 📚 Stack Tecnológica
 
@@ -64,6 +65,21 @@ Um workspace profissional baseado em **Specification-Driven Development (SDD)** 
 | **frontend-agent** | Implementa UI (Angular) | Após business spec aprovada |
 | **qa-agent** | Valida testes | Após implementação completa |
 | **architect-agent** | Documenta decisões (ADR) | Decisão arquitetural |
+
+## 🎯 Model Routing - Seleção Automática de Modelos
+
+Cada fase usa o **modelo mais apropriado** para economizar custos e manter qualidade:
+
+```
+Discovery & Architecture     → Claude Sonnet (raciocínio profundo)
+Backend, Frontend, QA, Ops   → Claude Haiku (code gen estruturado)
+                               
+Resultado: 67% economia + qualidade mantida ✅
+```
+
+**Detalhes**: [MODEL-ROUTING.md](MODEL-ROUTING.md) | [ROUTER-GUIDE.md](ROUTER-GUIDE.md)
+
+---
 
 ## 🛡️ Guard Rails (Invioláveis)
 

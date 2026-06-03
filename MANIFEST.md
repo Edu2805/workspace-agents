@@ -27,10 +27,18 @@
 ✅ MANIFEST.md                   (Este arquivo)
 ✅ QUICK_START.md                (Quick start 5 minutos)
 ✅ ARCHITECTURE.md               (SDD arquitetura + design)
+✅ MODEL-ROUTING.md              (🆕 Sistema de roteamento inteligente)
+✅ ROUTER-GUIDE.md               (🆕 Guia prático de roteamento)
 ✅ copilot-instructions.md       (Guard Rails + regras)
 ✅ AGENTS.md                     (Agentes disponíveis)
 ✅ README-SDD.md                 (Quick reference SDD)
 ✅ WORKFLOW-SDD.md               (Fluxo 8 passos detalhado)
+```
+
+### ⚙️ Configuração (NEW)
+
+```
+✅ model-router.json             (Configuração global de roteamento)
 ```
 
 ### 🤖 Agentes Especializados (agents/)
@@ -38,23 +46,33 @@
 ```
 ✅ agents/discovery-agent/
    ├── .agent.md                (600+ linhas, nunca gera código)
-   └── .instructions.md         (Comportamento)
+   ├── .instructions.md         (Comportamento + workflow)
+   └── model.json               (🆕 Config: Sonnet preferido)
 
 ✅ agents/backend-agent/
    ├── .agent.md                (Spring Boot 3.x, Java 21)
-   └── .instructions.md         (Padrões + guard rails)
+   ├── .instructions.md         (Padrões + guard rails)
+   └── model.json               (🆕 Config: Haiku suficiente)
 
 ✅ agents/frontend-agent/
    ├── .agent.md                (Angular 17+, TypeScript)
-   └── .instructions.md         (Padrões + guard rails)
+   ├── .instructions.md         (Padrões + guard rails)
+   └── model.json               (🆕 Config: Haiku suficiente)
 
 ✅ agents/qa-agent/
    ├── .agent.md                (Testes, validação, 80%+)
-   └── .instructions.md         (Checklist QA)
+   ├── .instructions.md         (Checklist QA)
+   └── model.json               (🆕 Config: Haiku suficiente)
 
 ✅ agents/architect-agent/
    ├── .agent.md                (ADRs, decisões)
-   └── .instructions.md         (Quando criar ADR)
+   ├── .instructions.md         (Quando criar ADR)
+   └── model.json               (🆕 Config: Sonnet preferido)
+
+✅ agents/devops-agent/
+   ├── .agent.md                (Docker, CI/CD, deploy)
+   ├── .instructions.md         (Padrões de release)
+   └── model.json               (🆕 Config: Haiku suficiente)
 ```
 
 ### 📐 Templates (templates/)

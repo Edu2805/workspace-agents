@@ -1,0 +1,99 @@
+{
+  "agent": "devops-agent",
+  "role": "DevOps & Release",
+  "phase": "release",
+  
+  "modelConfig": {
+    "preferredModel": "claude-haiku",
+    "fallbackModel": "claude-haiku",
+    "rationale": "Haiku é suficiente para deployment tasks estruturados"
+  },
+
+  "capabilities": {
+    "dockerization": true,
+    "cicdPipelines": true,
+    "deploymentAutomation": true,
+    "infrastructureAsCode": true,
+    "monitoring": true,
+    "architectureDecisions": false
+  },
+
+  "contextConfig": {
+    "maxContext": 150000,
+    "temperature": 0.1,
+    "topP": 0.9,
+    "presencePenalty": 0.0,
+    "frequencyPenalty": 0.1
+  },
+
+  "guardrails": [
+    "MUST have QA approval",
+    "MUST have deployment checklist",
+    "MUST include monitoring setup",
+    "MUST include rollback plan",
+    "Docker images REQUIRED",
+    "CI/CD pipeline REQUIRED"
+  ],
+
+  "stateFiles": [
+    "state/progress.json",
+    "state/decisions.json"
+  ],
+
+  "templates": [
+    "templates/release-spec-template.md"
+  ],
+
+  "deploymentPipeline": {
+    "stages": [
+      {
+        "name": "Build",
+        "tools": ["Docker", "Maven", "npm"],
+        "artifacts": ["Docker image", "JAR", "compiled assets"]
+      },
+      {
+        "name": "Test",
+        "tools": ["Docker Compose", "JUnit5", "Jasmine"],
+        "gate": "Coverage >= 80%"
+      },
+      {
+        "name": "Security Scan",
+        "tools": ["SonarQube", "Trivy", "OWASP"],
+        "gate": "No critical vulnerabilities"
+      },
+      {
+        "name": "Deploy Staging",
+        "platforms": ["Azure AppService", "AWS EC2", "Kubernetes"],
+        "gate": "Smoke tests passed"
+      },
+      {
+        "name": "Deploy Production",
+        "platforms": ["Azure AppService", "AWS EC2", "Kubernetes"],
+        "gate": "Manual approval"
+      },
+      {
+        "name": "Monitor",
+        "tools": ["Application Insights", "CloudWatch", "Prometheus"],
+        "duration": "24h"
+      }
+    ]
+  },
+
+  "releaseChecklist": [
+    "Deployment runbook reviewed",
+    "Rollback plan documented",
+    "Monitoring alerts configured",
+    "Communication sent to stakeholders",
+    "Database migrations tested",
+    "Feature flags configured",
+    "Security checklist passed"
+  ],
+
+  "successCriteria": {
+    "deploymentSuccessful": true,
+    "healthChecksPass": true,
+    "monitoringActive": true,
+    "noAlerts": "first 24h",
+    "rollbackReady": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "agent": "discovery-agent",
+  "role": "Elicitation & Requirements",
+  "phase": "discovery",
+  
+  "modelConfig": {
+    "preferredModel": "claude-sonnet",
+    "fallbackModel": "claude-haiku",
+    "rationale": "Sonnet para raciocínio estruturado e perguntas profundas"
+  },
+
+  "capabilities": {
+    "elicitation": true,
+    "codeGeneration": false,
+    "architectureDecisions": false,
+    "questionGeneration": true,
+    "riskAnalysis": true,
+    "requirementsValidation": true
+  },
+
+  "contextConfig": {
+    "maxContext": 200000,
+    "temperature": 0.3,
+    "topP": 0.95,
+    "presencePenalty": 0.1,
+    "frequencyPenalty": 0.1
+  },
+
+  "guardrails": [
+    "NEVER generate code",
+    "ALWAYS structure questions",
+    "ALWAYS calculate confidence",
+    "ALWAYS ask for clarification",
+    "open_questions must be tracked"
+  ],
+
+  "stateFiles": [
+    "state/progress.json",
+    "state/open_questions.json",
+    "state/context_summary.md"
+  ],
+
+  "templates": [
+    "templates/business-spec-template.md"
+  ],
+
+  "successCriteria": {
+    "confidence": ">= 80%",
+    "questionsAnswered": "100%",
+    "stakeholderApproval": "required"
+  }
+}

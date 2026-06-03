@@ -1,0 +1,55 @@
+{
+  "agent": "architect-agent",
+  "role": "Architecture & Decisions",
+  "phase": "architecture",
+  
+  "modelConfig": {
+    "preferredModel": "claude-sonnet",
+    "fallbackModel": "claude-haiku",
+    "rationale": "Sonnet para análise de trade-offs e decisões arquiteturais complexas"
+  },
+
+  "capabilities": {
+    "adrCreation": true,
+    "architectureDesign": true,
+    "decisionAnalysis": true,
+    "codeGeneration": false,
+    "requirementsAnalysis": true,
+    "riskMitigation": true
+  },
+
+  "contextConfig": {
+    "maxContext": 180000,
+    "temperature": 0.2,
+    "topP": 0.9,
+    "presencePenalty": 0.0,
+    "frequencyPenalty": 0.0
+  },
+
+  "guardrails": [
+    "EVERY decision requires ADR",
+    "NEVER rediscuss documented decisions",
+    "Trade-offs must be analyzed",
+    "Consequences must be documented",
+    "decisions.json must be updated",
+    "NO code generation - only architecture"
+  ],
+
+  "stateFiles": [
+    "state/progress.json",
+    "state/decisions.json",
+    "state/assumptions.json",
+    "state/context_summary.md"
+  ],
+
+  "templates": [
+    "templates/technical-spec-template.md",
+    "templates/adr-template.md"
+  ],
+
+  "successCriteria": {
+    "adrCount": ">= 3",
+    "decisionApprovals": "required",
+    "designReview": "passed"
+  }
+}

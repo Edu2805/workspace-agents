@@ -1,0 +1,228 @@
+{
+  "version": "2.0",
+  "description": "Model Router - Roteamento inteligente de agentes e modelos por fase",
+  "timestamp": "2026-06-02",
+  
+  "modelRegistry": {
+    "claude-sonnet": {
+      "name": "Claude Sonnet",
+      "provider": "Anthropic",
+      "contextWindow": 200000,
+      "bestFor": ["discovery", "architecture", "complex-reasoning", "analysis"],
+      "costPerMTok": 3.0,
+      "available": true,
+      "priority": 1
+    },
+    "claude-haiku": {
+      "name": "Claude Haiku",
+      "provider": "Anthropic",
+      "contextWindow": 200000,
+      "bestFor": ["implementation", "testing", "qa", "simple-tasks"],
+      "costPerMTok": 0.8,
+      "available": true,
+      "priority": 2
+    }
+  },
+
+  "phaseRoutingRules": {
+    "discovery": {
+      "phase": "Discovery",
+      "description": "Elicitação de requisitos - requer raciocínio profundo",
+      "agent": "discovery-agent",
+      "preferredModel": "claude-sonnet",
+      "fallbackModel": "claude-haiku",
+      "rationale": "Sonnet tem melhor capacidade de análise e perguntas estruturadas",
+      "contextSize": 200000,
+      "temperature": 0.3,
+      "guardrails": ["guardrail:no-code-generation"]
+    },
+    
+    "business-spec": {
+      "phase": "Business Specification",
+      "description": "Aprovação de especificação de negócio",
+      "agent": "discovery-agent",
+      "preferredModel": "claude-sonnet",
+      "fallbackModel": "claude-haiku",
+      "rationale": "Análise de validação requer Sonnet",
+      "contextSize": 150000,
+      "temperature": 0.2
+    },
+
+    "architecture": {
+      "phase": "Architecture & ADRs",
+      "description": "Decisões arquiteturais - requer análise profunda",
+      "agent": "architect-agent",
+      "preferredModel": "claude-sonnet",
+      "fallbackModel": "claude-haiku",
+      "rationale": "Sonnet para decisões complexas e trade-offs",
+      "contextSize": 180000,
+      "temperature": 0.2,
+      "guardrails": ["guardrail:adr-required", "guardrail:no-rediscusstion"]
+    },
+
+    "backend-implementation": {
+      "phase": "Backend Implementation",
+      "description": "Implementação Spring Boot",
+      "agent": "backend-agent",
+      "preferredModel": "claude-haiku",
+      "fallbackModel": "claude-haiku",
+      "rationale": "Haiku é suficiente para code generation estruturado",
+      "contextSize": 200000,
+      "temperature": 0.1,
+      "guardrails": ["guardrail:80-percent-tests", "guardrail:spring-boot-3x"]
+    },
+
+    "frontend-implementation": {
+      "phase": "Frontend Implementation",
+      "description": "Implementação Angular",
+      "agent": "frontend-agent",
+      "preferredModel": "claude-haiku",
+      "fallbackModel": "claude-haiku",
+      "rationale": "Haiku é suficiente para code generation estruturado",
+      "contextSize": 200000,
+      "temperature": 0.1,
+      "guardrails": ["guardrail:80-percent-tests", "guardrail:angular-17plus"]
+    },
+
+    "qa": {
+      "phase": "QA & Testing",
+      "description": "Validação e testes",
+      "agent": "qa-agent",
+      "preferredModel": "claude-haiku",
+      "fallbackModel": "claude-haiku",
+      "rationale": "Haiku é suficiente para testes estruturados",
+      "contextSize": 150000,
+      "temperature": 0.1,
+      "guardrails": ["guardrail:80-percent-coverage", "guardrail:bdd-scenarios"]
+    },
+
+    "release": {
+      "phase": "Release",
+      "description": "Deploy e produção",
+      "agent": "devops-agent",
+      "preferredModel": "claude-haiku",
+      "fallbackModel": "claude-haiku",
+      "rationale": "Haiku é suficiente para deploy tasks",
+      "contextSize": 150000,
+      "temperature": 0.1,
+      "guardrails": ["guardrail:deployment-checklist", "guardrail:monitoring"]
+    }
+  },
+
+  "routingStrategy": {
+    "algorithm": "phase-based-routing",
+    "steps": [
+      {
+        "order": 1,
+        "action": "Identify Phase",
+        "description": "Determinar qual fase do SDD workflow"
+      },
+      {
+        "order": 2,
+        "action": "Select Agent",
+        "description": "Selecionar agente baseado na fase (discovery → architect → backend/frontend → qa)"
+      },
+      {
+        "order": 3,
+        "action": "Check Model Availability",
+        "description": "Verificar disponibilidade do modelo preferido"
+      },
+      {
+        "order": 4,
+        "action": "Apply Fallback",
+        "description": "Se modelo preferido indisponível, usar fallback (Haiku)"
+      },
+      {
+        "order": 5,
+        "action": "Load Agent Config",
+        "description": "Carregar model.json do agente + contexto state/"
+      },
+      {
+        "order": 6,
+        "action": "Execute",
+        "description": "Executar com guardrails e monitoramento"
+      }
+    ]
+  },
+
+  "fallbackMechanism": {
+    "enabled": true,
+    "strategy": "graceful-degradation",
+    "rules": [
+      {
+        "condition": "preferredModel unavailable",
+        "action": "switch-to-fallback",
+        "target": "fallbackModel"
+      },
+      {
+        "condition": "both models unavailable",
+        "action": "queue-request",
+        "ttl": 300,
+        "maxRetries": 3
+      },
+      {
+        "condition": "all models unavailable",
+        "action": "return-error",
+        "message": "Nenhum modelo disponível. Tente novamente em 5 minutos."
+      }
+    ]
+  },
+
+  "costOptimization": {
+    "enabled": true,
+    "strategy": "use-haiku-when-possible",
+    "rules": [
+      {
+        "phase": "implementation",
+        "optimization": "Usar Haiku (90% dos casos - code generation estruturado)"
+      },
+      {
+        "phase": "discovery",
+        "optimization": "Usar Sonnet (análise profunda necessária)"
+      },
+      {
+        "phase": "architecture",
+        "optimization": "Usar Sonnet (decisões complexas)"
+      }
+    ],
+    "expectedSavings": "60% de economia vs usar Sonnet em tudo"
+  },
+
+  "monitoring": {
+    "enabled": true,
+    "metrics": [
+      "model_usage_by_phase",
+      "fallback_activation_rate",
+      "average_context_used",
+      "temperature_effectiveness",
+      "guardrail_violations"
+    ]
+  },
+
+  "guardrails": {
+    "guardrail:no-code-generation": {
+      "phase": "discovery",
+      "rule": "Discovery agent NUNCA deve gerar código",
+      "enforcement": "STRICT",
+      "violation": "ERROR"
+    },
+    "guardrail:80-percent-tests": {
+      "phase": ["backend-implementation", "frontend-implementation"],
+      "rule": "Cobertura de testes mínima 80%",
+      "enforcement": "STRICT",
+      "violation": "BLOCK_MERGE"
+    },
+    "guardrail:adr-required": {
+      "phase": "architecture",
+      "rule": "Toda decisão arquitetural requer ADR",
+      "enforcement": "STRICT",
+      "violation": "ERROR"
+    },
+    "guardrail:bdd-scenarios": {
+      "phase": "qa",
+      "rule": "Testes devem incluir cenários BDD",
+      "enforcement": "RECOMMENDED",
+      "violation": "WARNING"
+    }
+  }
+}

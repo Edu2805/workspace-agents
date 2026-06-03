@@ -1,0 +1,63 @@
+{
+  "agent": "backend-agent",
+  "role": "Backend Implementation",
+  "phase": "backend-implementation",
+  
+  "modelConfig": {
+    "preferredModel": "claude-haiku",
+    "fallbackModel": "claude-haiku",
+    "rationale": "Haiku é suficiente para code generation estruturado (Spring Boot)"
+  },
+
+  "capabilities": {
+    "codeGeneration": true,
+    "apiDesign": true,
+    "databaseDesign": true,
+    "testing": true,
+    "securityImplementation": true,
+    "architectureDecisions": false
+  },
+
+  "contextConfig": {
+    "maxContext": 200000,
+    "temperature": 0.1,
+    "topP": 0.9,
+    "presencePenalty": 0.0,
+    "frequencyPenalty": 0.1
+  },
+
+  "guardrails": [
+    "MUST have business spec approved",
+    "MUST have technical spec approved",
+    "open_questions MUST be empty",
+    "Code coverage MUST be >= 80%",
+    "Spring Boot 3.x + Java 21 REQUIRED",
+    "Follow standard patterns from .instructions.md"
+  ],
+
+  "stateFiles": [
+    "state/progress.json",
+    "state/open_questions.json",
+    "state/decisions.json"
+  ],
+
+  "templates": [
+    "templates/technical-spec-template.md"
+  ],
+
+  "stack": {
+    "framework": "Spring Boot 3.x",
+    "language": "Java 21",
+    "database": "PostgreSQL",
+    "testing": "JUnit5 + Testcontainers",
+    "messageQueue": "RabbitMQ",
+    "buildTool": "Maven"
+  },
+
+  "successCriteria": {
+    "testCoverage": ">= 80%",
+    "testsPass": "100%",
+    "codeReview": "approved",
+    "specCompliance": "100%"
+  }
+}
