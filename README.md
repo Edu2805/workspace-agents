@@ -6,11 +6,13 @@ Um workspace profissional baseado em **Specification-Driven Development (SDD)** 
 
 ## ✅ O Que Este Workspace Oferece
 
-- ✅ **5 Agentes Especializados** (discovery, backend, frontend, qa, architect)
+- ✅ **6 Agentes Especializados** (discovery, backend, frontend, qa, architect, devops)
 - ✅ **Workflow SDD Completo** (8 passos de descoberta à entrega)
 - ✅ **Router Inteligente** (Seleção automática de modelo: Sonnet para discovery/architecture, Haiku para implementação)
 - ✅ **State Management** (progress, decisions, open_questions, assumptions)
 - ✅ **3 Guard Rails Invioláveis** (Sem spec = sem código; perguntas abertas bloqueiam; decisões = ADR)
+- ✅ **Prompt Engineering Estruturado** (CoT, ToT, SoT, Self Correction, ReAct, Plan & Execute, Reflections)
+- ✅ **Cada Agent tem `.prompt.md`** (Técnicas de prompting otimizadas por fase)
 - ✅ **30+ Prompts de Exemplo** (Prontos para usar em cada fase)
 - ✅ **5 Templates de Specs** (Business, Technical, QA, Release, ADR)
 - ✅ **Economia de Tokens** (Contexto em camadas L0→L3 + modelo routing)
@@ -25,10 +27,15 @@ Um workspace profissional baseado em **Specification-Driven Development (SDD)** 
 ## 📚 Comece Agora
 
 ### 🏃 Tenho 2 minutos?
-→ [GETTING-STARTED.md](GETTING-STARTED.md)
+→ [GETTING-STARTED.md](GETTING-STARTED.md) ou [docs/PROMPT-ENGINEERING-QUICK-REFERENCE.md](docs/PROMPT-ENGINEERING-QUICK-REFERENCE.md)
 
 ### 💬 Quero copiar um prompt?
 → **[PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md)** ⭐
+
+### 🧠 Quero aprender Prompt Engineering?
+→ [docs/PROMPT-ENGINEERING-TECHNIQUES.md](docs/PROMPT-ENGINEERING-TECHNIQUES.md) (referência técnicas)  
+→ [docs/AGENT-PROMPTING-STRATEGY.md](docs/AGENT-PROMPTING-STRATEGY.md) (integração completa)  
+→ [docs/META-PROMPT-NEW-AGENTS.md](docs/META-PROMPT-NEW-AGENTS.md) (criar novo agent)
 
 ### 🗺️ Quero navegar tudo?
 → [START.md](START.md) ou [INDEX-DOCS.md](INDEX-DOCS.md)

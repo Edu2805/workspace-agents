@@ -3,10 +3,15 @@
 ## 🎯 Escolha Seu Caminho
 
 ### 🏃 Tenho 2 minutos?
-→ [GETTING-STARTED.md](GETTING-STARTED.md) | [START.md](START.md)
+→ [GETTING-STARTED.md](GETTING-STARTED.md) | [START.md](START.md) | [docs/PROMPT-ENGINEERING-QUICK-REFERENCE.md](docs/PROMPT-ENGINEERING-QUICK-REFERENCE.md)
 
 ### 💬 Quero copiar um prompt?
 → **[PROMPTS-QUICK-REFERENCE.md](PROMPTS-QUICK-REFERENCE.md)** ⭐
+
+### 🧠 Quero aprender Prompt Engineering estruturado?
+→ [docs/PROMPT-ENGINEERING-TECHNIQUES.md](docs/PROMPT-ENGINEERING-TECHNIQUES.md) - 9 técnicas (CoT, ToT, SoT, etc)  
+→ [docs/AGENT-PROMPTING-STRATEGY.md](docs/AGENT-PROMPTING-STRATEGY.md) - Como integrar em cada agente  
+→ [docs/META-PROMPT-NEW-AGENTS.md](docs/META-PROMPT-NEW-AGENTS.md) - Criar novo agente
 
 ### 📖 Quero entender tudo?
 → [README.md](README.md) → [WORKFLOW-SDD.md](WORKFLOW-SDD.md)

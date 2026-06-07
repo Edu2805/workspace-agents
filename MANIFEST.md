@@ -47,32 +47,37 @@
 ✅ agents/discovery-agent/
    ├── .agent.md                (600+ linhas, nunca gera código)
    ├── .instructions.md         (Comportamento + workflow)
-   └── model.json               (🆕 Config: Sonnet preferido)
+   ├── .prompt.md               (🆕 Active Prompt + CoT estruturado)
+   └── model.json               (Config: Sonnet preferido)
 
 ✅ agents/backend-agent/
    ├── .agent.md                (Spring Boot 3.x, Java 21)
    ├── .instructions.md         (Padrões + guard rails)
-   └── model.json               (🆕 Config: Haiku suficiente)
+   ├── .prompt.md               (🆕 SoT + CoT + Plan & Execute estruturado)
+   └── model.json               (Config: Haiku suficiente)
 
 ✅ agents/frontend-agent/
    ├── .agent.md                (Angular 17+, TypeScript)
    ├── .instructions.md         (Padrões + guard rails)
-   └── model.json               (🆕 Config: Haiku suficiente)
+   ├── .prompt.md               (🆕 SoT + CoT + Plan & Execute estruturado)
+   └── model.json               (Config: Haiku suficiente)
 
 ✅ agents/qa-agent/
    ├── .agent.md                (Testes, validação, 80%+)
    ├── .instructions.md         (Checklist QA)
-   └── model.json               (🆕 Config: Haiku suficiente)
+   ├── .prompt.md               (🆕 CoT + Self Correction + Reflections estruturado)
+   └── model.json               (Config: Haiku suficiente)
 
 ✅ agents/architect-agent/
    ├── .agent.md                (ADRs, decisões)
    ├── .instructions.md         (Quando criar ADR)
-   └── model.json               (🆕 Config: Sonnet preferido)
+   ├── .prompt.md               (🆕 ToT + Self Correction + Reflections estruturado)
+   └── model.json               (Config: Sonnet preferido)
 
 ✅ agents/devops-agent/
    ├── .agent.md                (Docker, CI/CD, deploy)
-   ├── .instructions.md         (Padrões de release)
-   └── model.json               (🆕 Config: Haiku suficiente)
+   ├── .prompt.md               (🆕 Plan & Execute + ReAct estruturado)
+   └── model.json               (Config: Haiku suficiente)
 ```
 
 ### 📐 Templates (templates/)
@@ -97,6 +102,15 @@
 
 ### 📚 Documentação Complementar (docs/)
 
+**Prompt Engineering (NEW)**:
+```
+✅ PROMPT-ENGINEERING-TECHNIQUES.md     (9 técnicas: CoT, ToT, SoT, Self Correction, ReAct, Plan & Execute, Reflections, Active Prompt, Context Engineering)
+✅ AGENT-PROMPTING-STRATEGY.md          (Como técnicas se integram em cada agente + fluxo SDD completo)
+✅ META-PROMPT-NEW-AGENTS.md            (Como criar novo agent usando Meta Prompt)
+✅ PROMPT-ENGINEERING-QUICK-REFERENCE.md (Referência rápida 2 minutos)
+```
+
+**Documentação Técnica**:
 ```
 ✅ docs/GUIA_COMPLETO.md         (Guia completo em português)
 ✅ docs/STACK_CONCEPTS.md        (Conceitos Spring Boot + Angular)
